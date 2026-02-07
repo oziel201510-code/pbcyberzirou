@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PB_CyberZIROU</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* BODY COM FUNDO */
+body {
+    background:
+        linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)),
+        url("https://image2url.com/r2/default/images/1770448199922-f28f9fd0-b24a-45b6-9fce-c3f6720055ad.png") center/cover fixed;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo h1 {
+    color: #ff2a2a;
+    text-shadow: 0 0 15px #ff2a2a;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-menu a {
+    color: #fff;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.nav-menu a:hover {
+    color: #ff2a2a;
+}
+
+.nav-download {
+    background: linear-gradient(45deg,#ff2a2a,#ff5e5e);
+    padding: 8px 18px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px #ff2a2a;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h2 {
+    font-size: 52px;
+    text-shadow: 0 0 20px red;
+}
+
+.hero p {
+    margin: 20px 0;
+    font-size: 20px;
+    opacity: .9;
+}
+
+/* BUTTON */
+.btn {
+    background: linear-gradient(45deg,#ff2a2a,#ff5e5e);
+    border: none;
+    padding: 16px 34px;
+    font-size: 20px;
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff2a2a;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #ff2a2a;
+}
+
+/* SECTIONS */
+section {
+    padding: 100px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 50px;
+}
+
+/* MODES HORIZONTAL */
+.modes-grid-horizontal {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.modes-grid-horizontal::-webkit-scrollbar {
+    height: 8px;
+}
+
+.modes-grid-horizontal::-webkit-scrollbar-thumb {
+    background: #ff2a2a;
+    border-radius: 4px;
+}
+
+.mode-card {
+    min-width: 200px;
+    flex: 0 0 auto;
+    background: #111;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: inset 0 0 20px #000;
+    transition: .3s;
+}
+
+.mode-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 25px #ff2a2a;
+}
+
+.mode-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+/* DOWNLOAD */
+.download {
+    background: linear-gradient(180deg,#080808,#000);
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    background: #000;
+    padding: 25px;
+    text-align: center;
+    font-size: 14px;
+    opacity: .7;
+}
+
+/* FLOAT BUTTON */
+.float-download {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #ff2a2a;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 30px #ff2a2a;
+    z-index: 999;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 10px red; }
+    50% { box-shadow: 0 0 40px red; }
+    100% { box-shadow: 0 0 10px red; }
+}
+
+/* MODAL */
+.download-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: #111;
+    padding: 35px;
+    border-radius: 16px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px red;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    font-size: 28px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="navbar">
+    <div class="container">
+        <div class="logo"><h1>PB_CyberZIROU</h1></div>
+        <ul class="nav-menu">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#modes">Modos</a></li>
+            <li><a href="#download" class="nav-download">DOWNLOAD</a></li>
+            <li><a href="#demo">Demonstração</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div>
+        <h2>PB_CYBERZIROU</h2>
+        <p>Entre em ação com eventos exclusivos!  
+        Complete missões diárias, conquiste recompensas épicas e prove sua habilidade contra jogadores do mundo todo.</p>
+        <button class="btn" onclick="openModal()">⬇ DOWNLOAD AGORA</button>
+    </div>
+</section>
+
+<!-- MODES HORIZONTAL -->
+<section id="modes">
+    <h2 class="section-title">MODOS DE JOGO</h2>
+    <div class="container">
+        <div class="modes-grid-horizontal">
+            <div class="mode-card"><div class="mode-icon">🎯</div>Destruição</div>
+            <div class="mode-card"><div class="mode-icon">⚔️</div>Deathmatch</div>
+            <div class="mode-card"><div class="mode-icon">👥</div>Team Deathmatch</div>
+            <div class="mode-card"><div class="mode-icon">💀</div>Zumbi</div>
+            <div class="mode-card"><div class="mode-icon">👑</div>Ranked</div>
+        </div>
+    </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download" class="download">
+    <h2 class="section-title">PRONTO PRA GUERRA?</h2>
+    <button class="btn" onclick="openModal()">⬇ BAIXAR CLIENTE</button>
+</section>
+
+<!-- DEMONSTRAÇÃO -->
+<section id="demo" class="download">
+    <h2 class="section-title">VEJA O SERVIDOR EM AÇÃO</h2>
+    <div style="text-align: center;">
+        <iframe 
+            src="https://screenapp.io/app/v/Z5K9RxVwBq" 
+            width="80%" 
+            height="480" 
+            frameborder="0" 
+            allowfullscreen
+            style="border-radius: 16px; box-shadow: 0 0 25px #ff2a2a;">
+        </iframe>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2024 PB_CyberZIROU
+</footer>
+
+<!-- FLOAT BUTTON -->
+<div class="float-download" onclick="openModal()">⬇</div>
+
+<!-- MODAL -->
+<div class="download-modal" id="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">×</span>
+        <h2>📦 DOWNLOAD</h2>
+        <p>1️⃣ Baixe o cliente<br>2️⃣ Extraia<br>3️⃣ Execute como admin</p><br>
+        <a href="https://drive.google.com/file/d/14HH6aqHTEqq6YhkEtsF2honNu6Vam_WJ/view?usp=sharing"
+           target="_blank"
+           class="btn">⬇ BAIXAR CLIENTE</a>
+    </div>
+</div>
+
+<script>
+function openModal() {
+    document.getElementById("modal").style.display = "flex";
+}
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
